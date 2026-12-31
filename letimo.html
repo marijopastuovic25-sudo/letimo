@@ -3,18 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>walletimo — Jel' letimo?</title>
+  <title>Jel' letimo? — Kalkulator prinosa i financijske slobode</title>
   <meta name="description" content="Ako ovaj novac ne potrošiš, nego uložiš uz 10% godišnjeg prinosa (uloženo u svjetske firme) — pogledaj koliko naraste." />
-  <meta property="og:title" content="walletimo — Jel' letimo?" />
+  <meta property="og:title" content="Jel' letimo?" />
   <meta property="og:description" content="Ako ovaj novac ne potrošiš, nego uložiš uz 10% godišnjeg prinosa (uloženo u svjetske firme) — pogledaj koliko naraste." />
   <meta property="og:type" content="website" />
   <meta name="theme-color" content="#059669" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <meta name="apple-mobile-web-app-title" content="walletimo" />
-  <link rel="icon" type="image/png" href="walletimo-icon-180.png" />
-  <link id="apple-touch-icon" rel="apple-touch-icon" sizes="180x180" href="walletimo-icon-180.png" />
+  <meta name="apple-mobile-web-app-title" content="Jel' letimo?" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%23059669'/%3E%3Cpath d='M28 86 L54 60 L72 76 L98 44' fill='none' stroke='%23FFFFFF' stroke-width='11' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M78 44 H98 V64' fill='none' stroke='%23FFFFFF' stroke-width='11' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link id="apple-touch-icon" rel="apple-touch-icon" sizes="180x180" href="" />
   <style>
     :root {
       --jl-bg: #F8FAFC;
@@ -69,54 +69,18 @@
       padding: 2px 2px 4px;
     }
 
-    .brand-row {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .brand-logo {
-      width: 56px;
-      height: 56px;
-      border-radius: 15px;
-      object-fit: cover;
-      flex-shrink: 0;
-      background: #F4F7FA;
-      border: 1px solid rgba(15, 23, 42, 0.08);
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
-    }
-
-    .brand-text {
-      display: flex;
-      flex-direction: column;
-      min-width: 0;
-    }
-
     .header h1 {
       margin: 0;
-      font-size: clamp(1.65rem, 5.8vw, 2.05rem);
+      font-size: clamp(1.6rem, 5.6vw, 2rem);
       font-weight: 850;
-      letter-spacing: -0.035em;
+      letter-spacing: -0.03em;
       color: var(--jl-ink);
-      line-height: 1.06;
-    }
-
-    .brand-accent {
-      color: var(--jl-green-deep);
-    }
-
-    .brand-tagline {
-      margin: 2px 0 0;
-      font-size: 0.94rem;
-      font-weight: 600;
-      color: var(--jl-muted);
-      line-height: 1.2;
-      letter-spacing: -0.01em;
+      line-height: 1.12;
     }
 
     .subtitle {
-      margin: 8px 0 0;
-      font-size: 0.91rem;
+      margin: 5px 0 0;
+      font-size: 0.92rem;
       font-weight: 500;
       color: var(--jl-muted);
       line-height: 1.35;
@@ -261,8 +225,14 @@
 
     .mode-pills {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 6px;
+    }
+
+    @media (min-width: 420px) {
+      .mode-pills {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
     }
 
     .mode-pill {
@@ -981,13 +951,7 @@
 <body>
   <main class="app">
     <header class="header">
-      <div class="brand-row">
-        <img class="brand-logo" src="walletimo-logo.jpg" width="56" height="56" alt="walletimo papirnati avion" />
-        <div class="brand-text">
-          <h1>wallet<span class="brand-accent">imo</span></h1>
-          <p class="brand-tagline">Jel' letimo?</p>
-        </div>
-      </div>
+      <h1>Jel' letimo?</h1>
       <p class="subtitle">Ako ovaj novac ne potrošiš, nego uložiš — evo koliko naraste:</p>
     </header>
 
@@ -1011,11 +975,11 @@
         </button>
         <button type="button" class="preset-btn" id="preset-rabljeni" data-preset="rabljeni">
           <span class="preset-name">Rabljeni mobitel</span>
-          <span class="preset-price">300 €</span>
+          <span class="preset-price">300 €/god</span>
         </button>
         <button type="button" class="preset-btn" id="preset-iphone" data-preset="iphone">
           <span class="preset-name">Novi iPhone</span>
-          <span class="preset-price">1.200 €</span>
+          <span class="preset-price">1.500 €/god</span>
         </button>
         <button type="button" class="preset-btn" id="preset-custom" data-preset="custom">
           <span class="preset-name">+ Upiši svoje</span>
@@ -1034,6 +998,7 @@
       <div class="mode-pills" role="group" aria-label="Koliko često ulažeš">
         <button type="button" class="mode-pill active" id="custom-mode-weekly" data-custom-mode="weekly">Tjedno</button>
         <button type="button" class="mode-pill" id="custom-mode-monthly" data-custom-mode="monthly">Mjesečno</button>
+        <button type="button" class="mode-pill" id="custom-mode-yearly" data-custom-mode="yearly">Godišnje</button>
         <button type="button" class="mode-pill" id="custom-mode-once" data-custom-mode="once">Jednokratno</button>
       </div>
     </section>
@@ -1144,7 +1109,7 @@
   <div class="modal-backdrop" id="install-modal" hidden role="dialog" aria-modal="true" aria-labelledby="install-modal-title">
     <div class="modal-card">
       <button type="button" class="modal-close" id="modal-close-btn" aria-label="Zatvori">✕</button>
-      <h2 class="modal-title" id="install-modal-title">Spremi „walletimo” na ekran</h2>
+      <h2 class="modal-title" id="install-modal-title">Spremi „Jel' letimo?” na ekran</h2>
       <ol class="install-steps">
         <li class="install-step">
           <span class="step-num">1</span>
@@ -1172,8 +1137,8 @@
         kava: { mode: 'weekly', amount: 3.5 },
         fastfood: { mode: 'weekly', amount: 10 },
         stipendija: { mode: 'monthly', amount: 100 },
-        rabljeni: { mode: 'once', amount: 300 },
-        iphone: { mode: 'once', amount: 1200 },
+        rabljeni: { mode: 'yearly', amount: 300 },
+        iphone: { mode: 'yearly', amount: 1500 },
         custom: { mode: 'custom', amount: 10 }
       };
 
@@ -1259,7 +1224,7 @@
           ctx.stroke();
 
           var link = document.getElementById('apple-touch-icon');
-          if (link && !link.getAttribute('href')) {
+          if (link) {
             link.setAttribute('href', canvas.toDataURL('image/png'));
           }
         } catch (err) {
@@ -1323,6 +1288,9 @@
         if (mode === 'once') {
           invested = unitAmount;
           total = unitAmount * Math.pow(1 + ANNUAL_RATE, years);
+        } else if (mode === 'yearly') {
+          invested = unitAmount * years;
+          total = unitAmount * ((Math.pow(1 + ANNUAL_RATE, years) - 1) / ANNUAL_RATE) * (1 + ANNUAL_RATE);
         } else if (mode === 'monthly') {
           n = 12 * years;
           i = Math.pow(1 + ANNUAL_RATE, 1 / 12) - 1;
@@ -1725,7 +1693,7 @@
 
         if (navigator.share) {
           navigator.share({
-            title: "walletimo — Jel' letimo?",
+            title: "Jel' letimo?",
             text: 'Pogledaj u što se pretvori par eura tjedno uz 10% godišnjeg prinosa!',
             url: shareUrl
           }).catch(function (err) {
