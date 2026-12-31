@@ -1004,16 +1004,56 @@
           <span class="preset-price">3 €</span>
         </button>
         <button type="button" class="preset-btn" id="preset-kava" data-preset="kava">
-          <span class="preset-name">Kava / Bubble Tea</span>
+          <span class="preset-name">Kava/Bubble Tea</span>
           <span class="preset-price">3,50 €</span>
         </button>
         <button type="button" class="preset-btn" id="preset-fastfood" data-preset="fastfood">
           <span class="preset-name">Fast food</span>
           <span class="preset-price">10 €</span>
         </button>
+        <button type="button" class="preset-btn" id="preset-vape" data-preset="vape">
+          <span class="preset-name">Vape/cigarete</span>
+          <span class="preset-price">5 €</span>
+        </button>
+        <button type="button" class="preset-btn" id="preset-kladionica" data-preset="kladionica">
+          <span class="preset-name">Kladionica/lutrija</span>
+          <span class="preset-price">10 €</span>
+        </button>
+        <button type="button" class="preset-btn" id="preset-pretplate" data-preset="pretplate">
+          <span class="preset-name">Pretplate</span>
+          <span class="preset-price">10 €/mj</span>
+        </button>
+        <button type="button" class="preset-btn" id="preset-igrice" data-preset="igrice">
+          <span class="preset-name">Igrice/skinovi</span>
+          <span class="preset-price">15 €/mj</span>
+        </button>
+        <button type="button" class="preset-btn" id="preset-kino" data-preset="kino">
+          <span class="preset-name">Kino + kokice</span>
+          <span class="preset-price">15 €/mj</span>
+        </button>
+        <button type="button" class="preset-btn" id="preset-taksi" data-preset="taksi">
+          <span class="preset-name">Uber/Bolt/taksi</span>
+          <span class="preset-price">20 €/mj</span>
+        </button>
+        <button type="button" class="preset-btn" id="preset-frizura" data-preset="frizura">
+          <span class="preset-name">Frizura/nokti/kozmetika</span>
+          <span class="preset-price">25 €/mj</span>
+        </button>
         <button type="button" class="preset-btn" id="preset-stipendija" data-preset="stipendija">
           <span class="preset-name">Stipendija</span>
           <span class="preset-price">100 €/mj</span>
+        </button>
+        <button type="button" class="preset-btn" id="preset-tenisice" data-preset="tenisice">
+          <span class="preset-name">Markirane tenisice</span>
+          <span class="preset-price">150 €/god</span>
+        </button>
+        <button type="button" class="preset-btn" id="preset-gadget" data-preset="gadget">
+          <span class="preset-name">Novi gadget/laptop</span>
+          <span class="preset-price">250 €/god</span>
+        </button>
+        <button type="button" class="preset-btn" id="preset-odjeca" data-preset="odjeca">
+          <span class="preset-name">Odjeća/brendirano</span>
+          <span class="preset-price">300 €/god</span>
         </button>
         <button type="button" class="preset-btn" id="preset-rabljeni" data-preset="rabljeni">
           <span class="preset-name">Rabljeni mobitel</span>
@@ -1048,7 +1088,7 @@
     <section class="control-card" id="freq-box" aria-label="Učestalost tjedno">
       <div class="freq-top">
         <label class="freq-label" for="freq-slider">Koliko puta tjedno?</label>
-        <span class="freq-badge" id="freq-readout">5× tjedno (15 € / tj.)</span>
+        <span class="freq-badge" id="freq-readout">5× tjedno (15 €/tj.)</span>
       </div>
       <div class="range-wrap">
         <input type="range" id="freq-slider" min="1" max="7" step="1" value="5" />
@@ -1178,7 +1218,17 @@
         pekara: { mode: 'weekly', amount: 3 },
         kava: { mode: 'weekly', amount: 3.5 },
         fastfood: { mode: 'weekly', amount: 10 },
+        vape: { mode: 'weekly', amount: 5, defaultFreq: 5 },
+        kladionica: { mode: 'weekly', amount: 10, defaultFreq: 1 },
+        pretplate: { mode: 'monthly', amount: 10 },
+        igrice: { mode: 'monthly', amount: 15 },
+        kino: { mode: 'monthly', amount: 15 },
+        taksi: { mode: 'monthly', amount: 20 },
+        frizura: { mode: 'monthly', amount: 25 },
         stipendija: { mode: 'monthly', amount: 100 },
+        tenisice: { mode: 'yearly', amount: 150 },
+        gadget: { mode: 'yearly', amount: 250 },
+        odjeca: { mode: 'yearly', amount: 300 },
         rabljeni: { mode: 'yearly', amount: 300 },
         iphone: { mode: 'yearly', amount: 1500 },
         custom: { mode: 'custom', amount: 10 }
@@ -1534,12 +1584,13 @@
         var showSlider = cfg.mode === 'weekly';
         elFreqBox.hidden = !showSlider;
         if (showSlider) {
+          elFreqSlider.value = String(state.freqPerWeek);
           var pct = ((state.freqPerWeek - 1) / 6) * 100;
           elFreqSlider.style.setProperty('--slider-pct', pct.toFixed(1) + '%');
           var weeklyTotal = cfg.unitAmount * state.freqPerWeek;
           var labelText = state.freqPerWeek + '× tjedno';
           if (state.freqPerWeek === 7) labelText += ' — svaki dan';
-          elFreqReadout.textContent = labelText + ' (' + formatUnitHR(weeklyTotal) + ' € / tj.)';
+          elFreqReadout.textContent = labelText + ' (' + formatUnitHR(weeklyTotal) + ' €/tj.)';
         }
 
         // Year buttons active state
@@ -1689,6 +1740,10 @@
       for (var i = 0; i < presetBtns.length; i++) {
         presetBtns[i].addEventListener('click', function () {
           state.presetKey = this.getAttribute('data-preset');
+          var chosen = PRESETS[state.presetKey];
+          if (chosen && chosen.defaultFreq) {
+            state.freqPerWeek = chosen.defaultFreq;
+          }
           render(true);
           if (state.presetKey === 'custom') {
             elCustomInput.focus();
