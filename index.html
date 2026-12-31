@@ -1114,7 +1114,7 @@
         </div>
         <div class="comparison-tile" id="comparison-card">
           <span class="comparison-emoji" id="comparison-emoji" aria-hidden="true">🏠</span>
-          <span class="fire-badge" id="fire-badge" hidden>FIRE – Rano umirovljenje</span>
+          <span class="fire-badge" id="fire-badge" hidden>FIRE – Rad je opcija</span>
           <div class="comparison-text" id="comparison-text">Vlastiti stan ili kuća</div>
         </div>
       </div>
@@ -1479,7 +1479,7 @@
           return {
             key: 'fire',
             emoji: '🏝️',
-            badge: 'FIRE – Rano umirovljenje',
+            badge: 'FIRE – Rad je opcija',
             text: 'Pokriva ~' + formatIntHR(monthlyPassive) + ' €/mj — novac radi za tebe!',
             isFire: true,
             isRetire50: false
@@ -1489,8 +1489,8 @@
         return {
           key: 'retire50',
           emoji: '🏡',
-          badge: total >= 1000000 ? 'Milijunska mirovina' : 'Bogata mirovina',
-          text: 'Bezbrižna starost (~' + formatIntHR(monthlyPassive) + ' €/mj prinosa)',
+          badge: total >= 1000000 ? 'Milijunsko bogatstvo' : 'Ozbiljno bogatstvo',
+          text: 'Hrpa novca (~' + formatIntHR(monthlyPassive) + ' €/mj prinosa)',
           isFire: false,
           isRetire50: true
         };
@@ -1515,7 +1515,7 @@
         if (year <= 30) {
           return 'Kad prinos od ulaganja pokrije tvoje mjesečne troškove, posao postaje izbor, a ne obveza.';
         }
-        return 'Dugoročno ulaganje malih iznosa pretvara običnu naviku u potpuno bezbrižnu mirovinu.';
+        return 'Dugoročno ulaganje malih iznosa pretvara običnu naviku u ozbiljno bogatstvo.';
       }
 
       function animateHeroAmount(target) {
