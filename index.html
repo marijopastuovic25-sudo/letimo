@@ -991,7 +991,7 @@
       <div class="brand-row">
         <img class="brand-logo" src="walletimo-logo.jpg" width="56" height="56" alt="walletimo papirnati avion" />
         <div class="brand-text">
-          <h1>wallet<span class="brand-accent">imo</span></h1>
+          <h1 aria-label="walletimo">wallet<span class="brand-accent">imo</span></h1>
           <p class="brand-tagline">Jel' letimo?</p>
         </div>
       </div>
@@ -1212,9 +1212,9 @@
       var YEARS = [1, 10, 30, 50];
       var DEFAULT_SHARE_URL = 'https://marijopastuovic25-sudo.github.io/letimo/';
       var PRESETS = {
-        pekara: { mode: 'weekly', amount: 3 },
-        kava: { mode: 'weekly', amount: 2 },
-        fastfood: { mode: 'weekly', amount: 10 },
+        pekara: { mode: 'weekly', amount: 3, defaultFreq: 5 },
+        kava: { mode: 'weekly', amount: 2, defaultFreq: 5 },
+        fastfood: { mode: 'weekly', amount: 10, defaultFreq: 5 },
         vape: { mode: 'weekly', amount: 5, defaultFreq: 5 },
         kladionica: { mode: 'weekly', amount: 10, defaultFreq: 1 },
         pretplate: { mode: 'monthly', amount: 10 },
@@ -1396,6 +1396,15 @@
         return { invested: invested, gain: gain, total: total };
       }
 
+      function hrPlural(n, one, few, many) {
+        var mod100 = n % 100;
+        var mod10 = n % 10;
+        if (mod100 >= 11 && mod100 <= 14) return n + ' ' + many;
+        if (mod10 === 1) return n + ' ' + one;
+        if (mod10 >= 2 && mod10 <= 4) return n + ' ' + few;
+        return n + ' ' + many;
+      }
+
       function getComparison(total, years) {
         if (total <= 0) {
           return { key: 'zero', emoji: '🌱', badge: '', text: 'Upiši iznos za izračun', isFire: false, isRetire50: false };
@@ -1406,7 +1415,7 @@
             key: 'pizza',
             emoji: '🍕',
             badge: '',
-            text: 'Oko ' + pizzas + ' velikih pizza',
+            text: 'Oko ' + hrPlural(pizzas, 'velika pizza', 'velike pizze', 'velikih pizza'),
             isFire: false,
             isRetire50: false
           };
@@ -1417,7 +1426,7 @@
             key: 'sneakers',
             emoji: '👟',
             badge: '',
-            text: pairs + ' para dobrih tenisica',
+            text: hrPlural(pairs, 'par dobrih tenisica', 'para dobrih tenisica', 'pari dobrih tenisica'),
             isFire: false,
             isRetire50: false
           };
@@ -1438,17 +1447,18 @@
             key: 'travel',
             emoji: '✈️',
             badge: '',
-            text: trips + ' daleka putovanja',
+            text: hrPlural(trips, 'daleko putovanje', 'daleka putovanja', 'dalekih putovanja'),
             isFire: false,
             isRetire50: false
           };
         }
         if (total < 70000) {
+          var cars = Math.round(total / 12000);
           return {
             key: 'car',
             emoji: '🚗',
             badge: '',
-            text: total >= 22000 ? Math.round(total / 12000) + ' rabljena auta' : 'Vlastiti rabljeni auto',
+            text: total >= 22000 ? hrPlural(cars, 'rabljeni auto', 'rabljena auta', 'rabljenih auta') : 'Vlastiti rabljeni auto',
             isFire: false,
             isRetire50: false
           };
@@ -1584,8 +1594,7 @@
           var pct = ((state.freqPerWeek - 1) / 6) * 100;
           elFreqSlider.style.setProperty('--slider-pct', pct.toFixed(1) + '%');
           var weeklyTotal = cfg.unitAmount * state.freqPerWeek;
-          var labelText = state.freqPerWeek + '× tjedno';
-          if (state.freqPerWeek === 7) labelText += ' — svaki dan';
+          var labelText = state.freqPerWeek === 7 ? 'Svaki dan' : state.freqPerWeek + '× tjedno';
           elFreqReadout.textContent = labelText + ' (' + formatUnitHR(weeklyTotal) + ' €/tj.)';
         }
 
