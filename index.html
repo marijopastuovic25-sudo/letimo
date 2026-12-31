@@ -1,0 +1,1734 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Jel' letimo? 🚀 — Moć složene kamate za 5 sekundi</title>
+  <meta name="description" content="Klikni sitnicu i u 5 sekundi vidi u što naraste uz složenu kamatu i 7% godišnje (uloženo u svjetske firme). Interaktivni kalkulator financijske slobode za mlade." />
+  <meta property="og:title" content="Jel' letimo? 🚀" />
+  <meta property="og:description" content="Pogledaj u što se pretvori par eura tjedno uz složenu kamatu i moć financijske slobode (FIRE)!" />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#10B981" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Jel' letimo?" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2310B981'/%3E%3Cstop offset='100%25' stop-color='%23F59E0B'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='128' height='128' rx='30' fill='url(%23g)'/%3E%3Ctext x='64' y='88' font-size='72' text-anchor='middle'%3E%F0%9F%9A%80%3C/text%3E%3C/svg%3E" />
+  <link id="apple-touch-icon" rel="apple-touch-icon" sizes="180x180" href="" />
+  <style>
+    :root {
+      --jl-bg: #FFFBF2;
+      --jl-surface: #FFFFFF;
+      --jl-surface-soft: #F8FAFC;
+      --jl-ink: #172554;
+      --jl-muted: #475569;
+      --jl-border: #E2E8F0;
+      --jl-lip: #CBD5E1;
+      --jl-blue: #38BDF8;
+      --jl-blue-deep: #0284C7;
+      --jl-green: #10B981;
+      --jl-green-deep: #059669;
+      --jl-gold: #F59E0B;
+      --jl-gold-soft: #FEF3C7;
+      --jl-gold-deep: #B45309;
+      --jl-radius: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background-color: var(--jl-bg);
+      background-image: radial-gradient(ellipse 110% 420px at 50% -40px, #FEF3C7 0%, rgba(255, 251, 242, 0) 75%);
+      background-repeat: no-repeat;
+      color: var(--jl-ink);
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.35;
+      overflow-x: hidden;
+    }
+
+    button, input {
+      font-family: inherit;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 560px;
+      margin: 0 auto;
+      padding: max(14px, env(safe-area-inset-top)) 14px max(28px, env(safe-area-inset-bottom));
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Header */
+    .header {
+      text-align: center;
+      padding: 2px 4px 0;
+    }
+
+    .header h1 {
+      margin: 0;
+      font-size: clamp(1.75rem, 6.2vw, 2.25rem);
+      font-weight: 900;
+      letter-spacing: -0.025em;
+      color: var(--jl-ink);
+      line-height: 1.12;
+    }
+
+    .subtitle {
+      margin: 4px 0 0;
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--jl-muted);
+    }
+
+    /* Preset Grid */
+    .presets-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 9px;
+    }
+
+    @media (min-width: 520px) {
+      .presets-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 10px;
+      }
+    }
+
+    .preset-btn {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      min-height: 82px;
+      padding: 10px 8px;
+      background: var(--jl-surface);
+      border: 2px solid var(--jl-border);
+      border-radius: 16px;
+      box-shadow: 0 4px 0 var(--jl-lip);
+      color: var(--jl-ink);
+      cursor: pointer;
+      transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.15s ease, border-color 0.15s ease;
+      text-align: center;
+    }
+
+    .preset-btn:hover {
+      background: #FFFEF9;
+    }
+
+    .preset-btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 2px 0 var(--jl-lip);
+    }
+
+    .preset-btn.active {
+      background: var(--accent-soft, #ECFDF5);
+      border-color: var(--accent, var(--jl-green));
+      box-shadow: 0 4px 0 var(--accent, var(--jl-green-deep));
+      transform: translateY(-1px);
+    }
+
+    .preset-btn.active:active {
+      transform: translateY(2px);
+      box-shadow: 0 2px 0 var(--accent, var(--jl-green-deep));
+    }
+
+    .preset-btn:focus-visible,
+    .year-btn:focus-visible,
+    .mode-pill:focus-visible,
+    .action-btn:focus-visible,
+    .chart-col:focus-visible {
+      outline: 3px solid var(--jl-blue-deep);
+      outline-offset: 2px;
+    }
+
+    .preset-emoji {
+      font-size: 1.75rem;
+      line-height: 1.1;
+      transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .preset-btn.active .preset-emoji {
+      transform: scale(1.12);
+    }
+
+    .preset-name {
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--jl-ink);
+      line-height: 1.15;
+    }
+
+    .preset-price {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--jl-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .preset-btn.active .preset-price {
+      color: var(--accent-text, var(--jl-ink));
+    }
+
+    /* Controls (Custom & Slider) */
+    .control-card {
+      background: var(--jl-surface);
+      border: 2px solid var(--jl-border);
+      border-radius: 16px;
+      box-shadow: 0 4px 0 var(--jl-lip);
+      padding: 12px 14px;
+    }
+
+    .control-card[hidden] {
+      display: none !important;
+    }
+
+    .custom-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .custom-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .custom-label {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--jl-ink);
+      white-space: nowrap;
+    }
+
+    .amount-input-wrap {
+      display: flex;
+      align-items: center;
+      flex: 1;
+      max-width: 210px;
+      background: var(--jl-surface-soft);
+      border: 2px solid var(--jl-border);
+      border-radius: 12px;
+      padding: 2px 12px;
+      transition: border-color 0.15s ease;
+    }
+
+    .amount-input-wrap:focus-within {
+      border-color: var(--jl-green);
+      background: #FFFFFF;
+    }
+
+    .amount-input {
+      width: 100%;
+      border: 0;
+      background: transparent;
+      color: var(--jl-ink);
+      font-size: 1.25rem;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      padding: 6px 0;
+      outline: none;
+    }
+
+    .amount-currency {
+      font-size: 1.15rem;
+      font-weight: 900;
+      color: var(--jl-green-deep);
+      padding-left: 6px;
+    }
+
+    .mode-pills {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 7px;
+    }
+
+    .mode-pill {
+      padding: 8px 6px;
+      border-radius: 11px;
+      border: 2px solid var(--jl-border);
+      background: var(--jl-surface-soft);
+      color: var(--jl-muted);
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 3px 0 var(--jl-lip);
+      transition: all 0.12s ease;
+    }
+
+    .mode-pill:active {
+      transform: translateY(1px);
+      box-shadow: 0 2px 0 var(--jl-lip);
+    }
+
+    .mode-pill.active {
+      background: #ECFDF5;
+      border-color: var(--jl-green);
+      color: #065F46;
+      box-shadow: 0 3px 0 var(--jl-green-deep);
+    }
+
+    /* Slider Box */
+    .freq-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .freq-label {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--jl-ink);
+    }
+
+    .freq-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #FEF3C7;
+      color: #92400E;
+      font-size: 0.82rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .range-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      padding-top: 6px;
+    }
+
+    input[type="range"]#freq-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 12px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--jl-gold) 0%, var(--jl-gold) var(--slider-pct, 66.6%), #E2E8F0 var(--slider-pct, 66.6%), #E2E8F0 100%);
+      outline: none;
+      cursor: pointer;
+    }
+
+    input[type="range"]#freq-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      border: 4px solid var(--jl-gold);
+      box-shadow: 0 3px 0 #D97706, 0 4px 10px rgba(23, 37, 84, 0.14);
+      cursor: pointer;
+      transition: transform 0.12s ease;
+    }
+
+    input[type="range"]#freq-slider::-webkit-slider-thumb:active {
+      transform: scale(1.1);
+    }
+
+    input[type="range"]#freq-slider::-moz-range-thumb {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      border: 4px solid var(--jl-gold);
+      box-shadow: 0 3px 0 #D97706;
+      cursor: pointer;
+    }
+
+    .range-ticks {
+      display: flex;
+      justify-content: space-between;
+      padding: 0 6px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: #64748B;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Year Horizon Buttons */
+    .years-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .year-btn {
+      padding: 12px 6px;
+      border-radius: 15px;
+      border: 2px solid var(--jl-border);
+      background: var(--jl-surface);
+      color: var(--jl-ink);
+      font-size: 0.96rem;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      box-shadow: 0 4px 0 var(--jl-lip);
+      cursor: pointer;
+      transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .year-btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 2px 0 var(--jl-lip);
+    }
+
+    .year-btn.active {
+      background: var(--jl-green);
+      border-color: var(--jl-green-deep);
+      color: #FFFFFF;
+      box-shadow: 0 4px 0 #047857;
+    }
+
+    .year-btn.active:active {
+      transform: translateY(2px);
+      box-shadow: 0 2px 0 #047857;
+    }
+
+    /* WOW Result Card */
+    .wow-card {
+      background: var(--jl-surface);
+      border: 2px solid var(--jl-border);
+      border-radius: 22px;
+      box-shadow: 0 6px 0 var(--jl-lip);
+      padding: 16px;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+    }
+
+    .wow-card.is-fire {
+      background: linear-gradient(160deg, #FFFBEB 0%, #FFFFFF 58%, #ECFDF5 100%);
+      border-color: var(--jl-gold);
+      box-shadow: 0 6px 0 #D97706;
+    }
+
+    .rate-label {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--jl-muted);
+      margin-bottom: 10px;
+      text-align: center;
+    }
+
+    .rate-label strong {
+      color: var(--jl-ink);
+      font-weight: 800;
+    }
+
+    .wow-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+      gap: 12px;
+      align-items: stretch;
+    }
+
+    @media (max-width: 430px) {
+      .wow-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .wow-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .wow-amount {
+      font-size: clamp(2.15rem, 8.8vw, 2.95rem);
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      line-height: 1.04;
+      color: var(--jl-ink);
+      font-variant-numeric: tabular-nums;
+      word-break: keep-all;
+    }
+
+    .wow-card.is-fire .wow-amount {
+      color: #065F46;
+    }
+
+    .breakdown-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 9px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .stat-pill .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .stat-pill.invested {
+      background: #E0F2FE;
+      color: #075985;
+    }
+
+    .stat-pill.invested .dot {
+      background: var(--jl-blue);
+    }
+
+    .stat-pill.gain {
+      background: #D1FAE5;
+      color: #065F46;
+    }
+
+    .stat-pill.gain .dot {
+      background: var(--jl-green);
+    }
+
+    /* Comparison Tile */
+    .comparison-tile {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 6px;
+      padding: 12px 10px;
+      border-radius: 16px;
+      background: #F8FAFC;
+      border: 2px solid #E2E8F0;
+      min-height: 112px;
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .comparison-tile.is-fire {
+      background: linear-gradient(155deg, #FEF3C7 0%, #FDE68A 100%);
+      border-color: #F59E0B;
+    }
+
+    .comparison-emoji {
+      font-size: 2.7rem;
+      line-height: 1;
+      display: inline-block;
+    }
+
+    .comparison-tile.pop .comparison-emoji {
+      animation: jl-pop 0.36s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes jl-pop {
+      0% { transform: scale(0.7) rotate(-6deg); }
+      65% { transform: scale(1.18) rotate(3deg); }
+      100% { transform: scale(1) rotate(0deg); }
+    }
+
+    .fire-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #B45309;
+      color: #FFFFFF;
+      font-size: 0.72rem;
+      font-weight: 900;
+      letter-spacing: 0.01em;
+      line-height: 1.2;
+    }
+
+    .fire-badge[hidden] {
+      display: none !important;
+    }
+
+    .comparison-text {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--jl-ink);
+      line-height: 1.25;
+    }
+
+    .comparison-tile.is-fire .comparison-text {
+      color: #78350F;
+    }
+
+    /* Bar Chart Card */
+    .chart-card {
+      background: var(--jl-surface);
+      border: 2px solid var(--jl-border);
+      border-radius: 22px;
+      box-shadow: 0 5px 0 var(--jl-lip);
+      padding: 14px 12px 12px;
+    }
+
+    .chart-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .legend {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--jl-muted);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .legend-swatch {
+      width: 11px;
+      height: 11px;
+      border-radius: 3px;
+      display: inline-block;
+    }
+
+    .legend-swatch.invested {
+      background: var(--jl-blue);
+    }
+
+    .legend-swatch.gain {
+      background: var(--jl-green);
+    }
+
+    .share-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: #ECFDF5;
+      color: #065F46;
+      font-size: 0.76rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .chart-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 6px;
+      align-items: end;
+    }
+
+    .chart-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 3px 6px;
+      border: 2px solid transparent;
+      border-radius: 14px;
+      background: transparent;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .chart-col:hover {
+      background: #F8FAFC;
+    }
+
+    .chart-col.active {
+      background: #F0FDF4;
+      border-color: var(--jl-green);
+    }
+
+    .bar-value {
+      font-size: 0.74rem;
+      font-weight: 900;
+      color: var(--jl-muted);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      line-height: 1.1;
+    }
+
+    .chart-col.active .bar-value {
+      color: #065F46;
+    }
+
+    .bar-track {
+      width: 100%;
+      max-width: 58px;
+      height: 140px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .bar-stack {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      border-radius: 10px 10px 6px 6px;
+      overflow: hidden;
+      min-height: 4px;
+      transition: height 0.36s cubic-bezier(0.34, 1.4, 0.64, 1);
+      box-shadow: inset 0 0 0 1px rgba(15, 23, 42, 0.06);
+    }
+
+    .bar-seg-gain {
+      width: 100%;
+      background: var(--jl-green);
+      transition: height 0.36s cubic-bezier(0.34, 1.4, 0.64, 1);
+    }
+
+    .bar-seg-invested {
+      width: 100%;
+      background: var(--jl-blue);
+      transition: height 0.36s cubic-bezier(0.34, 1.4, 0.64, 1);
+    }
+
+    .bar-year {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--jl-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .chart-col.active .bar-year {
+      background: var(--jl-green);
+      color: #FFFFFF;
+    }
+
+    /* Freedom Quote */
+    .quote-bar {
+      background: #FEF3C7;
+      border: 2px solid #FDE68A;
+      border-radius: 16px;
+      padding: 12px 15px;
+      text-align: center;
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: #78350F;
+      line-height: 1.38;
+    }
+
+    /* Actions Row */
+    .actions-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .action-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      border-radius: 14px;
+      font-weight: 900;
+      cursor: pointer;
+      transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.15s ease;
+    }
+
+    .action-btn.primary {
+      flex: 1 1 190px;
+      padding: 13px 18px;
+      font-size: 0.96rem;
+      background: var(--jl-ink);
+      color: #FFFFFF;
+      border: 2px solid #0F172A;
+      box-shadow: 0 4px 0 #0F172A;
+    }
+
+    .action-btn.primary:active {
+      transform: translateY(2px);
+      box-shadow: 0 2px 0 #0F172A;
+    }
+
+    .action-btn.primary.copied {
+      background: var(--jl-green);
+      border-color: var(--jl-green-deep);
+      box-shadow: 0 4px 0 #047857;
+    }
+
+    .action-btn.secondary {
+      flex: 0 1 auto;
+      padding: 12px 14px;
+      font-size: 0.85rem;
+      background: var(--jl-surface);
+      color: var(--jl-ink);
+      border: 2px solid var(--jl-border);
+      box-shadow: 0 4px 0 var(--jl-lip);
+    }
+
+    .action-btn.secondary:active {
+      transform: translateY(2px);
+      box-shadow: 0 2px 0 var(--jl-lip);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: max(20px, env(safe-area-inset-bottom));
+      transform: translate(-50%, 16px);
+      background: #0F172A;
+      color: #FFFFFF;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.25);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 60;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    /* Install Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.48);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .modal-backdrop[hidden] {
+      display: none !important;
+    }
+
+    .modal-card {
+      position: relative;
+      width: 100%;
+      max-width: 380px;
+      background: var(--jl-surface);
+      border: 2px solid var(--jl-border);
+      border-radius: 22px;
+      box-shadow: 0 8px 0 var(--jl-lip), 0 20px 40px rgba(15, 23, 42, 0.2);
+      padding: 20px 18px 18px;
+      animation: jl-pop 0.22s ease;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 2px solid var(--jl-border);
+      background: var(--jl-surface-soft);
+      color: var(--jl-ink);
+      font-size: 1rem;
+      font-weight: 900;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-title {
+      margin: 0 36px 14px 0;
+      font-size: 1.15rem;
+      font-weight: 900;
+      color: var(--jl-ink);
+    }
+
+    .install-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .install-step {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 11px 12px;
+      border-radius: 14px;
+      background: #F8FAFC;
+      border: 1.5px solid #E2E8F0;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--jl-ink);
+      line-height: 1.35;
+    }
+
+    .step-num {
+      flex-shrink: 0;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--jl-green);
+      color: #FFFFFF;
+      font-size: 0.85rem;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .install-now-btn {
+      margin-top: 14px;
+      width: 100%;
+      padding: 12px;
+      border-radius: 14px;
+      border: 2px solid var(--jl-green-deep);
+      background: var(--jl-green);
+      color: #FFFFFF;
+      font-size: 0.95rem;
+      font-weight: 900;
+      box-shadow: 0 4px 0 #047857;
+      cursor: pointer;
+    }
+
+    .install-now-btn[hidden] {
+      display: none !important;
+    }
+
+    /* Confetti Layer */
+    .confetti-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 45;
+    }
+
+    .confetti-piece {
+      position: fixed;
+      top: -12px;
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      animation: jl-confetti-fall var(--dur, 1.8s) ease-in forwards;
+      transform: translate3d(0, 0, 0) rotate(0deg);
+    }
+
+    @keyframes jl-confetti-fall {
+      0% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) rotate(0deg);
+      }
+      100% {
+        opacity: 0;
+        transform: translate3d(var(--drift, 40px), 102vh, 0) rotate(560deg);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .preset-btn,
+      .preset-emoji,
+      .year-btn,
+      .bar-stack,
+      .bar-seg-gain,
+      .bar-seg-invested,
+      .comparison-tile.pop .comparison-emoji,
+      .modal-card {
+        animation: none !important;
+        transition: none !important;
+      }
+      .confetti-layer {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <header class="header">
+      <h1>🚀 Jel' letimo?</h1>
+      <p class="subtitle">Klikni sitnicu i vidi u što naraste!</p>
+    </header>
+
+    <section aria-label="Brzi odabir troška ili štednje">
+      <div class="presets-grid" id="presets-grid">
+        <button type="button" class="preset-btn" id="preset-energetsko" data-preset="energetsko" style="--accent:#0284C7; --accent-soft:#E0F2FE; --accent-text:#0369A1;">
+          <span class="preset-emoji" aria-hidden="true">🥤</span>
+          <span class="preset-name">Energetsko</span>
+          <span class="preset-price">2 €</span>
+        </button>
+        <button type="button" class="preset-btn active" id="preset-pekara" data-preset="pekara" style="--accent:#D97706; --accent-soft:#FEF3C7; --accent-text:#92400E;">
+          <span class="preset-emoji" aria-hidden="true">🥐</span>
+          <span class="preset-name">Pekara</span>
+          <span class="preset-price">3 €</span>
+        </button>
+        <button type="button" class="preset-btn" id="preset-kava" data-preset="kava" style="--accent:#E11D48; --accent-soft:#FFE4E6; --accent-text:#9F1239;">
+          <span class="preset-emoji" aria-hidden="true">☕</span>
+          <span class="preset-name">Kava/Bubble Tea</span>
+          <span class="preset-price">3,50 €</span>
+        </button>
+        <button type="button" class="preset-btn" id="preset-dostava" data-preset="dostava" style="--accent:#EA580C; --accent-soft:#FFEDD5; --accent-text:#9A3412;">
+          <span class="preset-emoji" aria-hidden="true">🍔</span>
+          <span class="preset-name">Dostava</span>
+          <span class="preset-price">5 €</span>
+        </button>
+        <button type="button" class="preset-btn" id="preset-stipendija" data-preset="stipendija" style="--accent:#2563EB; --accent-soft:#DBEAFE; --accent-text:#1E40AF;">
+          <span class="preset-emoji" aria-hidden="true">🎓</span>
+          <span class="preset-name">Stipendija</span>
+          <span class="preset-price">100 €/mj</span>
+        </button>
+        <button type="button" class="preset-btn" id="preset-rabljeni" data-preset="rabljeni" style="--accent:#0D9488; --accent-soft:#CCFBF1; --accent-text:#115E59;">
+          <span class="preset-emoji" aria-hidden="true">📱</span>
+          <span class="preset-name">Rabljeni mobitel</span>
+          <span class="preset-price">300 €</span>
+        </button>
+        <button type="button" class="preset-btn" id="preset-iphone" data-preset="iphone" style="--accent:#334155; --accent-soft:#F1F5F9; --accent-text:#0F172A;">
+          <span class="preset-emoji" aria-hidden="true">📲</span>
+          <span class="preset-name">Novi iPhone</span>
+          <span class="preset-price">1.200 €</span>
+        </button>
+        <button type="button" class="preset-btn" id="preset-custom" data-preset="custom" style="--accent:#059669; --accent-soft:#ECFDF5; --accent-text:#065F46;">
+          <span class="preset-emoji" aria-hidden="true">✏️</span>
+          <span class="preset-name">Upiši svoje</span>
+          <span class="preset-price">Po želji</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="control-card custom-panel" id="custom-panel" hidden aria-label="Vlastiti iznos">
+      <div class="custom-row">
+        <label class="custom-label" for="custom-amount-input">Tvoj iznos</label>
+        <div class="amount-input-wrap">
+          <input id="custom-amount-input" class="amount-input" type="number" inputmode="decimal" min="0" max="1000000" step="any" value="10" aria-label="Tvoj iznos u eurima" />
+          <span class="amount-currency" aria-hidden="true">€</span>
+        </div>
+      </div>
+      <div class="mode-pills" role="group" aria-label="Koliko često ulažeš">
+        <button type="button" class="mode-pill active" id="custom-mode-weekly" data-custom-mode="weekly">Tjedno</button>
+        <button type="button" class="mode-pill" id="custom-mode-monthly" data-custom-mode="monthly">Mjesečno</button>
+        <button type="button" class="mode-pill" id="custom-mode-once" data-custom-mode="once">Jednokratno</button>
+      </div>
+    </section>
+
+    <section class="control-card" id="freq-box" aria-label="Učestalost tjedno">
+      <div class="freq-top">
+        <label class="freq-label" for="freq-slider">Koliko puta tjedno?</label>
+        <span class="freq-badge" id="freq-readout">5× tjedno (15 € / tj.)</span>
+      </div>
+      <div class="range-wrap">
+        <input type="range" id="freq-slider" min="1" max="7" step="1" value="5" />
+        <div class="range-ticks" aria-hidden="true">
+          <span>1×</span><span>2×</span><span>3×</span><span>4×</span><span>5×</span><span>6×</span><span>7×</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="years-grid" role="group" aria-label="Odaberi vrijeme">
+      <button type="button" class="year-btn" id="year-btn-1" data-year="1">1 god</button>
+      <button type="button" class="year-btn" id="year-btn-10" data-year="10">10 god</button>
+      <button type="button" class="year-btn active" id="year-btn-30" data-year="30">30 god</button>
+      <button type="button" class="year-btn" id="year-btn-50" data-year="50">50 god</button>
+    </section>
+
+    <section class="wow-card" id="wow-card" aria-live="polite">
+      <div class="rate-label">Uz 7% godišnje (<strong>uloženo u svjetske firme</strong>)</div>
+      <div class="wow-layout">
+        <div class="wow-left">
+          <div class="wow-amount" id="wow-amount">76.279 €</div>
+          <div class="breakdown-pills">
+            <span class="stat-pill invested"><span class="dot" aria-hidden="true"></span><span id="wow-invested">Tvoj ulog: 23.400 €</span></span>
+            <span class="stat-pill gain"><span class="dot" aria-hidden="true"></span><span id="wow-gain">Kamata: +52.879 €</span></span>
+          </div>
+        </div>
+        <div class="comparison-tile" id="comparison-card">
+          <span class="comparison-emoji" id="comparison-emoji" aria-hidden="true">🏠</span>
+          <span class="fire-badge" id="fire-badge" hidden>FIRE – Rani odlazak u mirovinu</span>
+          <div class="comparison-text" id="comparison-text">Vlastiti stan ili kuća!</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="chart-card" aria-label="Graf rasta kroz vrijeme">
+      <div class="chart-header">
+        <div class="legend">
+          <span class="legend-item"><span class="legend-swatch invested" aria-hidden="true"></span>Tvoj ulog</span>
+          <span class="legend-item"><span class="legend-swatch gain" aria-hidden="true"></span>Zarada od kamata</span>
+        </div>
+        <span class="share-pill" id="compound-share-pill">🔥 69% je čista kamata!</span>
+      </div>
+      <div class="chart-grid" id="chart-grid">
+        <button type="button" class="chart-col" id="chart-col-1" data-year="1" aria-label="Prikaži za 1 godinu">
+          <span class="bar-value" id="bar-val-1">808 €</span>
+          <div class="bar-track">
+            <div class="bar-stack" id="bar-stack-1" style="height: 4%;">
+              <div class="bar-seg-gain" id="bar-gain-1" style="height: 4%;"></div>
+              <div class="bar-seg-invested" id="bar-inv-1" style="height: 96%;"></div>
+            </div>
+          </div>
+          <span class="bar-year">1 god</span>
+        </button>
+        <button type="button" class="chart-col" id="chart-col-10" data-year="10" aria-label="Prikaži za 10 godina">
+          <span class="bar-value" id="bar-val-10">11,2k €</span>
+          <div class="bar-track">
+            <div class="bar-stack" id="bar-stack-10" style="height: 4%;">
+              <div class="bar-seg-gain" id="bar-gain-10" style="height: 30%;"></div>
+              <div class="bar-seg-invested" id="bar-inv-10" style="height: 70%;"></div>
+            </div>
+          </div>
+          <span class="bar-year">10 god</span>
+        </button>
+        <button type="button" class="chart-col active" id="chart-col-30" data-year="30" aria-label="Prikaži za 30 godina">
+          <span class="bar-value" id="bar-val-30">76,3k €</span>
+          <div class="bar-track">
+            <div class="bar-stack" id="bar-stack-30" style="height: 23.2%;">
+              <div class="bar-seg-gain" id="bar-gain-30" style="height: 69.3%;"></div>
+              <div class="bar-seg-invested" id="bar-inv-30" style="height: 30.7%;"></div>
+            </div>
+          </div>
+          <span class="bar-year">30 god</span>
+        </button>
+        <button type="button" class="chart-col" id="chart-col-50" data-year="50" aria-label="Prikaži za 50 godina">
+          <span class="bar-value" id="bar-val-50">328k €</span>
+          <div class="bar-track">
+            <div class="bar-stack" id="bar-stack-50" style="height: 100%;">
+              <div class="bar-seg-gain" id="bar-gain-50" style="height: 88%;"></div>
+              <div class="bar-seg-invested" id="bar-inv-50" style="height: 12%;"></div>
+            </div>
+          </div>
+          <span class="bar-year">50 god</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="quote-bar" id="freedom-quote">
+      Složena kamata nagrađuje one koji krenu rano — vrijeme ti je trenutno najveća supermoć.
+    </section>
+
+    <footer class="actions-row">
+      <button type="button" class="action-btn primary" id="share-btn">📤 Podijeli aplikaciju</button>
+      <button type="button" class="action-btn secondary" id="install-btn">📲 Spremi na ekran</button>
+    </footer>
+  </main>
+
+  <div class="confetti-layer" id="confetti-layer" aria-hidden="true"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite">Link kopiran! ✅</div>
+
+  <div class="modal-backdrop" id="install-modal" hidden role="dialog" aria-modal="true" aria-labelledby="install-modal-title">
+    <div class="modal-card">
+      <button type="button" class="modal-close" id="modal-close-btn" aria-label="Zatvori">✕</button>
+      <h2 class="modal-title" id="install-modal-title">📲 Spremi „Jel' letimo?” na ekran</h2>
+      <ol class="install-steps">
+        <li class="install-step">
+          <span class="step-num">1</span>
+          <span>Dodirni izbornik preglednika (<strong>⋮</strong> na Androidu ili <strong>Dijeli ⬆️</strong> na iPhoneu).</span>
+        </li>
+        <li class="install-step">
+          <span class="step-num">2</span>
+          <span>Odaberi <strong>„Dodaj na početni zaslon”</strong> — i ikona 🚀 čeka te na ekranu!</span>
+        </li>
+      </ol>
+      <button type="button" class="install-now-btn" id="install-now-btn" hidden>🚀 Instaliraj odmah</button>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var ANNUAL_RATE = 0.07;
+      var YEARS = [1, 10, 30, 50];
+      var DEFAULT_SHARE_URL = 'https://marijopastuovic25-sudo.github.io/letimo/';
+      var PRESETS = {
+        energetsko: { mode: 'weekly', amount: 2 },
+        pekara: { mode: 'weekly', amount: 3 },
+        kava: { mode: 'weekly', amount: 3.5 },
+        dostava: { mode: 'weekly', amount: 5 },
+        stipendija: { mode: 'monthly', amount: 100 },
+        rabljeni: { mode: 'once', amount: 300 },
+        iphone: { mode: 'once', amount: 1200 },
+        custom: { mode: 'custom', amount: 10 }
+      };
+
+      var state = {
+        presetKey: 'pekara',
+        customAmount: 10,
+        customMode: 'weekly',
+        freqPerWeek: 5,
+        year: 30
+      };
+
+      var displayedTotal = 0;
+      var animFrameId = null;
+      var lastTierKey = '';
+      var deferredInstallPrompt = null;
+      var toastTimer = null;
+      var shareResetTimer = null;
+
+      var prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      var elCustomPanel = document.getElementById('custom-panel');
+      var elCustomInput = document.getElementById('custom-amount-input');
+      var elFreqBox = document.getElementById('freq-box');
+      var elFreqSlider = document.getElementById('freq-slider');
+      var elFreqReadout = document.getElementById('freq-readout');
+      var elWowCard = document.getElementById('wow-card');
+      var elWowAmount = document.getElementById('wow-amount');
+      var elWowInvested = document.getElementById('wow-invested');
+      var elWowGain = document.getElementById('wow-gain');
+      var elComparisonCard = document.getElementById('comparison-card');
+      var elComparisonEmoji = document.getElementById('comparison-emoji');
+      var elFireBadge = document.getElementById('fire-badge');
+      var elComparisonText = document.getElementById('comparison-text');
+      var elCompoundSharePill = document.getElementById('compound-share-pill');
+      var elFreedomQuote = document.getElementById('freedom-quote');
+      var elShareBtn = document.getElementById('share-btn');
+      var elInstallBtn = document.getElementById('install-btn');
+      var elInstallModal = document.getElementById('install-modal');
+      var elModalCloseBtn = document.getElementById('modal-close-btn');
+      var elInstallNowBtn = document.getElementById('install-now-btn');
+      var elToast = document.getElementById('toast');
+      var elConfettiLayer = document.getElementById('confetti-layer');
+
+      function setupAppleTouchIcon() {
+        try {
+          var canvas = document.createElement('canvas');
+          canvas.width = 180;
+          canvas.height = 180;
+          var ctx = canvas.getContext('2d');
+          if (!ctx) return;
+
+          var grad = ctx.createLinearGradient(0, 0, 180, 180);
+          grad.addColorStop(0, '#10B981');
+          grad.addColorStop(1, '#F59E0B');
+
+          var r = 40;
+          ctx.beginPath();
+          ctx.moveTo(r, 0);
+          ctx.lineTo(180 - r, 0);
+          ctx.quadraticCurveTo(180, 0, 180, r);
+          ctx.lineTo(180, 180 - r);
+          ctx.quadraticCurveTo(180, 180, 180 - r, 180);
+          ctx.lineTo(r, 180);
+          ctx.quadraticCurveTo(0, 180, 0, 180 - r);
+          ctx.lineTo(0, r);
+          ctx.quadraticCurveTo(0, 0, r, 0);
+          ctx.closePath();
+          ctx.fillStyle = grad;
+          ctx.fill();
+
+          ctx.font = '102px system-ui, Apple Color Emoji, Segoe UI Emoji, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText('🚀', 90, 96);
+
+          var link = document.getElementById('apple-touch-icon');
+          if (link) {
+            link.setAttribute('href', canvas.toDataURL('image/png'));
+          }
+        } catch (err) {
+          // Ignore canvas icon generation errors on restricted browsers
+        }
+      }
+
+      function formatIntHR(num) {
+        var rounded = Math.round(num);
+        return rounded.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+      }
+
+      function formatUnitHR(val) {
+        var fixed = val % 1 === 0 ? val.toFixed(0) : val.toFixed(2).replace(/0$/, '');
+        var parts = fixed.split('.');
+        parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+        return parts.join(',');
+      }
+
+      function formatHeroEuro(val) {
+        if (val >= 1000000) {
+          var mil = val / 1000000;
+          var text = mil >= 10 ? mil.toFixed(1) : mil.toFixed(2);
+          return text.replace('.', ',') + ' mil. €';
+        }
+        return formatIntHR(val) + ' €';
+      }
+
+      function formatShortEuro(val) {
+        if (val >= 1000000) {
+          var m = val / 1000000;
+          return (m >= 10 ? m.toFixed(1) : m.toFixed(2)).replace('.', ',') + 'M €';
+        }
+        if (val >= 100000) {
+          return Math.round(val / 1000) + 'k €';
+        }
+        if (val >= 10000) {
+          return (val / 1000).toFixed(1).replace('.', ',') + 'k €';
+        }
+        if (val >= 1000) {
+          return (val / 1000).toFixed(1).replace('.', ',') + 'k €';
+        }
+        return formatIntHR(val) + ' €';
+      }
+
+      function getEffectiveConfig() {
+        var preset = PRESETS[state.presetKey];
+        if (preset.mode === 'custom') {
+          var raw = Number(state.customAmount);
+          var safeAmount = isFinite(raw) && raw > 0 ? Math.min(raw, 1000000) : 0;
+          return { mode: state.customMode, unitAmount: safeAmount };
+        }
+        return { mode: preset.mode, unitAmount: preset.amount };
+      }
+
+      function calculate(mode, unitAmount, freqPerWeek, years) {
+        if (!isFinite(unitAmount) || unitAmount <= 0 || years <= 0) {
+          return { invested: 0, gain: 0, total: 0 };
+        }
+        var invested = 0;
+        var total = 0;
+        var i, n;
+
+        if (mode === 'once') {
+          invested = unitAmount;
+          total = unitAmount * Math.pow(1 + ANNUAL_RATE, years);
+        } else if (mode === 'monthly') {
+          n = 12 * years;
+          i = Math.pow(1 + ANNUAL_RATE, 1 / 12) - 1;
+          invested = unitAmount * n;
+          total = unitAmount * ((Math.pow(1 + i, n) - 1) / i) * (1 + i);
+        } else {
+          var weeklyAmount = unitAmount * freqPerWeek;
+          n = 52 * years;
+          i = Math.pow(1 + ANNUAL_RATE, 1 / 52) - 1;
+          invested = weeklyAmount * n;
+          total = weeklyAmount * ((Math.pow(1 + i, n) - 1) / i) * (1 + i);
+        }
+
+        var gain = Math.max(0, total - invested);
+        return { invested: invested, gain: gain, total: total };
+      }
+
+      function getComparison(total) {
+        if (total <= 0) {
+          return { key: 'zero', emoji: '🌱', text: 'Upiši iznos i kreni!', isFire: false };
+        }
+        if (total < 250) {
+          var pizzas = Math.max(1, Math.round(total / 10));
+          return {
+            key: 'pizza',
+            emoji: '🍕',
+            text: 'To je ~' + pizzas + ' velikih pizza!',
+            isFire: false
+          };
+        }
+        if (total < 550) {
+          var pairs = Math.max(1, Math.round(total / 130));
+          return {
+            key: 'sneakers',
+            emoji: '👟',
+            text: pairs + ' para vrhunskih tenisica!',
+            isFire: false
+          };
+        }
+        if (total < 1800) {
+          return {
+            key: 'ps',
+            emoji: '🎮',
+            text: total >= 1050 ? Math.round(total / 550) + '× PlayStation 5 s igrama!' : 'PlayStation 5 + hit igre!',
+            isFire: false
+          };
+        }
+        if (total < 8000) {
+          var trips = Math.max(1, Math.round(total / 1000));
+          return {
+            key: 'travel',
+            emoji: '✈️',
+            text: trips + ' daleka putovanja!',
+            isFire: false
+          };
+        }
+        if (total < 70000) {
+          return {
+            key: 'car',
+            emoji: '🚗',
+            text: total >= 22000 ? Math.round(total / 12000) + ' dobra rabljena auta!' : 'Vlastiti rabljeni auto!',
+            isFire: false
+          };
+        }
+        if (total < 250000) {
+          return {
+            key: 'home',
+            emoji: '🏠',
+            text: 'Vlastiti stan ili kuća!',
+            isFire: false
+          };
+        }
+        var monthlyPassive = Math.round((total * 0.04) / 12);
+        return {
+          key: 'fire',
+          emoji: '🏝️',
+          text: 'Novac radi za tebe! (~' + formatIntHR(monthlyPassive) + ' €/mj)',
+          isFire: true
+        };
+      }
+
+      function getFreedomQuote(total) {
+        if (total < 1000) {
+          return 'Svaki euro koji ne potrošiš danas postaje tvoj mali radnik koji nikad ne spava.';
+        }
+        if (total < 8000) {
+          return 'Pravo bogatstvo nije u skupim stvarima za pokazivanje, nego u slobodi koju kupiš sebi.';
+        }
+        if (total < 40000) {
+          return 'Dok većina kupuje stvari da zadivi druge, tvoj novac u tišini gradi tvoju neovisnost.';
+        }
+        if (total < 120000) {
+          return 'Složena kamata nagrađuje one koji krenu rano — vrijeme ti je trenutno najveća supermoć.';
+        }
+        if (total < 250000) {
+          return 'Manje usputnih sitnica danas znači godine slobodnog vremena sutra.';
+        }
+        return 'Kad zarada od kamata preraste tvoje troškove, posao postaje tvoj izbor, a ne obveza.';
+      }
+
+      function animateHeroAmount(target) {
+        if (animFrameId) {
+          cancelAnimationFrame(animFrameId);
+          animFrameId = null;
+        }
+        if (prefersReducedMotion || Math.abs(target - displayedTotal) < 1) {
+          displayedTotal = target;
+          elWowAmount.textContent = formatHeroEuro(target);
+          return;
+        }
+        var start = displayedTotal;
+        var duration = 280;
+        var startTime = performance.now();
+
+        function tick(now) {
+          var t = Math.min(1, (now - startTime) / duration);
+          var eased = 1 - Math.pow(1 - t, 3);
+          var current = start + (target - start) * eased;
+          elWowAmount.textContent = formatHeroEuro(current);
+          if (t < 1) {
+            animFrameId = requestAnimationFrame(tick);
+          } else {
+            displayedTotal = target;
+            elWowAmount.textContent = formatHeroEuro(target);
+            animFrameId = null;
+          }
+        }
+        animFrameId = requestAnimationFrame(tick);
+      }
+
+      function launchConfetti() {
+        if (prefersReducedMotion || !elConfettiLayer) return;
+        var colors = ['#10B981', '#F59E0B', '#38BDF8', '#FB7185', '#FDE047'];
+        elConfettiLayer.innerHTML = '';
+        for (var i = 0; i < 24; i++) {
+          var piece = document.createElement('span');
+          piece.className = 'confetti-piece';
+          piece.style.left = Math.random() * 100 + 'vw';
+          piece.style.backgroundColor = colors[i % colors.length];
+          piece.style.setProperty('--drift', (Math.random() * 140 - 70).toFixed(0) + 'px');
+          piece.style.setProperty('--dur', (1.25 + Math.random() * 0.9).toFixed(2) + 's');
+          piece.style.animationDelay = (Math.random() * 0.22).toFixed(2) + 's';
+          elConfettiLayer.appendChild(piece);
+        }
+        setTimeout(function () {
+          if (elConfettiLayer) elConfettiLayer.innerHTML = '';
+        }, 2500);
+      }
+
+      function render(triggerEffects) {
+        var cfg = getEffectiveConfig();
+
+        // Preset buttons active state
+        var presetButtons = document.querySelectorAll('.preset-btn');
+        for (var p = 0; p < presetButtons.length; p++) {
+          presetButtons[p].classList.toggle('active', presetButtons[p].getAttribute('data-preset') === state.presetKey);
+        }
+
+        // Custom panel visibility
+        var isCustom = state.presetKey === 'custom';
+        elCustomPanel.hidden = !isCustom;
+        if (isCustom) {
+          var modeButtons = document.querySelectorAll('.mode-pill');
+          for (var m = 0; m < modeButtons.length; m++) {
+            modeButtons[m].classList.toggle('active', modeButtons[m].getAttribute('data-custom-mode') === state.customMode);
+          }
+        }
+
+        // Frequency slider visibility: ONLY for weekly mode
+        var showSlider = cfg.mode === 'weekly';
+        elFreqBox.hidden = !showSlider;
+        if (showSlider) {
+          var pct = ((state.freqPerWeek - 1) / 6) * 100;
+          elFreqSlider.style.setProperty('--slider-pct', pct.toFixed(1) + '%');
+          var weeklyTotal = cfg.unitAmount * state.freqPerWeek;
+          var labelText = state.freqPerWeek + '× tjedno';
+          if (state.freqPerWeek === 7) labelText += ' — svaki dan!';
+          elFreqReadout.textContent = labelText + ' (' + formatUnitHR(weeklyTotal) + ' € / tj.)';
+        }
+
+        // Year buttons active state
+        var yearButtons = document.querySelectorAll('.year-btn');
+        for (var y = 0; y < yearButtons.length; y++) {
+          yearButtons[y].classList.toggle('active', Number(yearButtons[y].getAttribute('data-year')) === state.year);
+        }
+
+        // Calculate all 4 horizons
+        var results = {};
+        for (var k = 0; k < YEARS.length; k++) {
+          var yr = YEARS[k];
+          results[yr] = calculate(cfg.mode, cfg.unitAmount, state.freqPerWeek, yr);
+        }
+
+        var active = results[state.year];
+        var maxTotal = results[50].total;
+
+        // WOW result
+        animateHeroAmount(active.total);
+        elWowInvested.textContent = 'Tvoj ulog: ' + formatIntHR(active.invested) + ' €';
+        elWowGain.textContent = 'Kamata: +' + formatIntHR(active.gain) + ' €';
+
+        var comp = getComparison(active.total);
+        elWowCard.classList.toggle('is-fire', comp.isFire);
+        elComparisonCard.classList.toggle('is-fire', comp.isFire);
+        elFireBadge.hidden = !comp.isFire;
+        elComparisonEmoji.textContent = comp.emoji;
+        elComparisonText.textContent = comp.text;
+
+        if (comp.key !== lastTierKey) {
+          var enteredFire = comp.key === 'fire' && lastTierKey !== '';
+          lastTierKey = comp.key;
+          elComparisonCard.classList.remove('pop');
+          void elComparisonCard.offsetWidth;
+          elComparisonCard.classList.add('pop');
+          if (triggerEffects && enteredFire) {
+            launchConfetti();
+          }
+        }
+
+        // Compound share pill
+        var gainPct = active.total > 0 ? Math.round((active.gain / active.total) * 100) : 0;
+        if (active.total <= 0) {
+          elCompoundSharePill.textContent = '🔥 Upiši iznos > 0 €';
+        } else if (gainPct >= 50) {
+          elCompoundSharePill.textContent = '🔥 ' + gainPct + '% je čista kamata!';
+        } else {
+          elCompoundSharePill.textContent = '📈 ' + gainPct + '% je kamata';
+        }
+
+        // Bar chart
+        for (var j = 0; j < YEARS.length; j++) {
+          var cy = YEARS[j];
+          var res = results[cy];
+          var colEl = document.getElementById('chart-col-' + cy);
+          var valEl = document.getElementById('bar-val-' + cy);
+          var stackEl = document.getElementById('bar-stack-' + cy);
+          var gainEl = document.getElementById('bar-gain-' + cy);
+          var invEl = document.getElementById('bar-inv-' + cy);
+
+          colEl.classList.toggle('active', cy === state.year);
+          valEl.textContent = formatShortEuro(res.total);
+
+          var hPct = maxTotal > 0 ? Math.max(4, (res.total / maxTotal) * 100) : 4;
+          var invShare = res.total > 0 ? (res.invested / res.total) * 100 : 100;
+          var gainShare = Math.max(0, 100 - invShare);
+
+          stackEl.style.height = hPct.toFixed(1) + '%';
+          invEl.style.height = invShare.toFixed(1) + '%';
+          gainEl.style.height = gainShare.toFixed(1) + '%';
+        }
+
+        // Dynamic freedom quote
+        elFreedomQuote.textContent = getFreedomQuote(active.total);
+      }
+
+      function showToast(msg) {
+        elToast.textContent = msg;
+        elToast.classList.add('show');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          elToast.classList.remove('show');
+        }, 2300);
+      }
+
+      function copyFallback(text) {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+        } catch (e) {
+          // ignore
+        }
+        document.body.removeChild(ta);
+      }
+
+      function copyShareLink(url) {
+        var done = function () {
+          showToast('Link kopiran! ✅');
+          elShareBtn.textContent = 'Link kopiran! ✅';
+          elShareBtn.classList.add('copied');
+          if (shareResetTimer) clearTimeout(shareResetTimer);
+          shareResetTimer = setTimeout(function () {
+            elShareBtn.textContent = '📤 Podijeli aplikaciju';
+            elShareBtn.classList.remove('copied');
+          }, 2200);
+        };
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(url).then(done).catch(function () {
+            copyFallback(url);
+            done();
+          });
+        } else {
+          copyFallback(url);
+          done();
+        }
+      }
+
+      function openModal() {
+        elInstallModal.hidden = false;
+        elModalCloseBtn.focus();
+      }
+
+      function closeModal() {
+        elInstallModal.hidden = true;
+        elInstallBtn.focus();
+      }
+
+      // Preset button clicks
+      var presetBtns = document.querySelectorAll('.preset-btn');
+      for (var i = 0; i < presetBtns.length; i++) {
+        presetBtns[i].addEventListener('click', function () {
+          state.presetKey = this.getAttribute('data-preset');
+          render(true);
+          if (state.presetKey === 'custom') {
+            elCustomInput.focus();
+          }
+        });
+      }
+
+      // Custom input & mode toggles
+      elCustomInput.addEventListener('input', function () {
+        var cleaned = String(this.value).replace(',', '.');
+        var num = parseFloat(cleaned);
+        state.customAmount = isNaN(num) ? 0 : num;
+        render(true);
+      });
+
+      var modePills = document.querySelectorAll('.mode-pill');
+      for (var m = 0; m < modePills.length; m++) {
+        modePills[m].addEventListener('click', function () {
+          state.customMode = this.getAttribute('data-custom-mode');
+          render(true);
+        });
+      }
+
+      // Frequency slider
+      elFreqSlider.addEventListener('input', function () {
+        state.freqPerWeek = parseInt(this.value, 10) || 1;
+        render(true);
+      });
+
+      // Year buttons & clickable chart columns
+      var yearSelectEls = document.querySelectorAll('[data-year]');
+      for (var y = 0; y < yearSelectEls.length; y++) {
+        yearSelectEls[y].addEventListener('click', function () {
+          state.year = parseInt(this.getAttribute('data-year'), 10);
+          render(true);
+        });
+      }
+
+      // Share button
+      elShareBtn.addEventListener('click', function () {
+        var shareUrl = (window.location.protocol && window.location.protocol.indexOf('http') === 0)
+          ? window.location.href
+          : DEFAULT_SHARE_URL;
+
+        if (navigator.share) {
+          navigator.share({
+            title: "Jel' letimo? 🚀",
+            text: 'Pogledaj u što se pretvori par eura tjedno uz složenu kamatu! 🚀',
+            url: shareUrl
+          }).catch(function (err) {
+            if (!err || err.name !== 'AbortError') {
+              copyShareLink(shareUrl);
+            }
+          });
+        } else {
+          copyShareLink(shareUrl);
+        }
+      });
+
+      // Install / Save to home screen
+      window.addEventListener('beforeinstallprompt', function (e) {
+        e.preventDefault();
+        deferredInstallPrompt = e;
+        elInstallNowBtn.hidden = false;
+      });
+
+      elInstallBtn.addEventListener('click', openModal);
+      elModalCloseBtn.addEventListener('click', closeModal);
+      elInstallModal.addEventListener('click', function (e) {
+        if (e.target === elInstallModal) closeModal();
+      });
+
+      elInstallNowBtn.addEventListener('click', function () {
+        if (!deferredInstallPrompt) return;
+        deferredInstallPrompt.prompt();
+        deferredInstallPrompt.userChoice.finally(function () {
+          deferredInstallPrompt = null;
+          elInstallNowBtn.hidden = true;
+          closeModal();
+        });
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && !elInstallModal.hidden) {
+          closeModal();
+        }
+      });
+
+      setupAppleTouchIcon();
+      displayedTotal = calculate('weekly', 3, 5, 30).total;
+      render(false);
+    })();
+  </script>
+</body>
+</html>
